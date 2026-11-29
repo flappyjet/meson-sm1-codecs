@@ -992,6 +992,17 @@ vdec_try_fmt_common(struct amvdec_session *sess, u32 size,
 		return NULL;
 	}
 
+	/* 
+	 * A TRY_FMT on the capture queue that arrives before S_FMT(output) has
+	 * no output format to describe yet. Bailing out here keeps the old
+	 * behaviour of returning NULL to the caller without dereferencing
+	 * fmt_out below -- that deref oopses (fmt_out->max_width) and the leaked
+	 * fh/mutex leaves the node blocking VIDIOC_QUERYCAP until reboot.
+	 */
+	if (!fmt_out) {
+		return NULL;
+	}
+	
 	pixmp->width  = clamp(pixmp->width,  (u32)256, fmt_out->max_width);
 	pixmp->height = clamp(pixmp->height, (u32)144, fmt_out->max_height);
 	output_size = get_output_size(fmt_out->codec_ops,
