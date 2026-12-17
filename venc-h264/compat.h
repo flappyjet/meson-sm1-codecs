@@ -95,6 +95,7 @@ static inline void venc_ao_write(u32 r, u32 v)
 #define MESON_CPU_MAJOR_ID_GXL		0x21
 #define MESON_CPU_MAJOR_ID_TXL		0x23
 #define MESON_CPU_MAJOR_ID_G12A		0x28
+#define MESON_CPU_MAJOR_ID_G12B		0x29
 #define MESON_CPU_MAJOR_ID_SM1		0x2b
 #define MESON_CPU_MAJOR_ID_TL1		0x2e
 #define MESON_CPU_MAJOR_ID_TM2		0x2f
